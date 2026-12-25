@@ -60,7 +60,7 @@ try { fetchBackendConfig(); } catch (e) {}
    cached app.js self-reloads to the live build (same mechanism as the
    customer app). Bump this + version.txt + the ?v= queries in index.html
    on every rider build. */
-const APP_V = '20261024r110';
+const APP_V = '20261024r111-option3-fix1';
 
 /* Offer alert window (r77): the Home-sheet offer counts down 25 s — inside the
    backend's 30 s offer window (dispatch.js OFFER_WINDOW_SEC = 30). the previous 35 s
