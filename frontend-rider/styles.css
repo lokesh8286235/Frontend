@@ -1,190 +1,1099 @@
-/* Mana Nellore Rider — mobile-first, high-contrast, one-handed use */
+/* Floop Captain — "Feather" system.
+   Light on purpose: flat colors, system fonts, hairlines, no heavy shadows,
+   no gradients, no giant buttons. Every animation is transform/opacity only. */
 :root{
-  --bg:#0b1220;
-  --bg2:#0e1626;
-  --card:#141f33;
-  --card2:#1a2740;
-  --line:#24344f;
-  --text:#f4f7fb;
-  --muted:#93a3bd;
-  --orange:#f97316;
-  --orange-d:#ea580c;
-  --orange-soft:rgba(249,115,22,.14);
-  --green:#22c55e;
-  --green-soft:rgba(34,197,94,.14);
-  --red:#f0524f;
-  --red-soft:rgba(240,82,79,.14);
-  --blue:#38bdf8;
-  --radius:16px;
-  --tap:56px;
+  --paper:#ffffff;
+  --canvas:#F7F3E9;
+  --ink:#0B1F14;
+  --ink-2:#12291B;
+  --ink-3:#3D5546;
+  --muted:#3D5546;
+  --paper-2:#EFE9DA; /* r98: preview paper-2 (was used but never defined) */
+  --ink-soft:#3D5546; /* r98: preview ink-soft (was used but never defined) */
+  --line:rgba(11,31,20,.10);
+  --line-2:rgba(11,31,20,.16);
+  /* r98: fantabulous preview tokens — lime on dark green. No blue, no
+     orange. Old var names kept so var() sites keep working, with preview
+     values. */
+  --orange-deep:#0B1F14;
+  --orange-soft:#EFE9DA;
+  --orange-tint:#EFE9DA;
+  --chip:#FFFFFF;
+  --gold-ink:#ffffff;
+  --gold-deep:#0B1F14;
+  --gold-soft:#EFE9DA;
+  --ue-green:#7BC41E;
+  --lime:#B9F34C;
+  --lime-deep:#7BC41E;
+  --green:#7BC41E;
+  --green-ink:#2F5D0E;
+  --green-soft:rgba(185,243,76,.35);
+  --danger:#E4572E;
+  --red:#E4572E;
+  --red-soft:#F6E9E2;
+  --amber:#F5A623;
+  --amber-soft:rgba(245,166,35,.16);
+  --danger-soft:#F6E9E2;
+  --font-display:'Bricolage Grotesque',Manrope,sans-serif;
+  --tap:48px;
+  --page-pad:16px 20px 96px;
+  /* r85: the .page horizontal padding, as its own variable — .sos-fab's
+     margin is derived from this, so the button anchors to the white content
+     edge, not #app's edge. 24px at >=900px (media query below). */
+  --page-pad-x:20px;
+  --r:16px;
+  --ease:cubic-bezier(.32,.72,.28,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-  font-size:17px;line-height:1.45;
-  min-height:100vh;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:16px;line-height:1.5;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
 }
 #app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
-
-/* ---------- top bar ---------- */
-.topbar{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;gap:12px;
-  padding:14px 16px;
-  background:rgba(11,18,32,.96);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(6px);
-}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px}
-.brand .mark{width:38px;height:38px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.brand .mark svg{width:24px;height:24px;stroke:#0b1220}
-.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
-.topbar .spacer{flex:1}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--card2);border:1px solid var(--line)}
-.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
-.pill.on{color:var(--green);border-color:rgba(34,197,94,.5);background:var(--green-soft)}
-.pill.on .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
-.pill.off{color:var(--muted)}
-.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.iconbtn svg{width:22px;height:22px;stroke:currentColor}
-.iconbtn:active{transform:scale(.96)}
-
-/* ---------- layout ---------- */
-.page{padding:16px 16px 110px;flex:1}
-.page h1{font-size:26px;margin:6px 0 4px}
-.page .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
-.card h2{font-size:18px;margin:0 0 10px}
-.row{display:flex;align-items:center;gap:12px}
-.grow{flex:1}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em;font-family:var(--font-display)}
+h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+/* r87: overflow-x:hidden made .page a scroll container (computed
+   overflow-y:auto + flex min-size 0), so .page scrolled internally and
+   the window never scrolled — a window scroll to the bottom was a
+   no-op and the r86 max-scroll clearance was unreachable. overflow-x:
+   clip keeps the horizontal clip but creates no scroll container, so
+   .page grows with its content and the WINDOW scrolls. */
+.page{padding:16px var(--page-pad-x) 96px;flex:1;width:100%;max-width:100vw;box-sizing:border-box;overflow-x:clip}
+.page.flush{padding:0 0 96px}
 .muted{color:var(--muted)}
-.small{font-size:14px}
-.big{font-size:22px;font-weight:800}
-.money{font-size:26px;font-weight:800;color:var(--orange)}
+.small{font-size:13px}
+.grow{flex:1;min-width:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-deep);margin:20px 2px 8px}
+.eyebrow:first-child{margin-top:0}
+.center{text-align:center}
 
-/* ---------- buttons ---------- */
+/* ---------- buttons: compact, flat ---------- */
 .btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;min-height:var(--tap);
-  border:none;border-radius:14px;cursor:pointer;
-  font-size:18px;font-weight:800;color:#0b1220;
-  background:var(--orange);
-  padding:14px 18px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:var(--tap);padding:12px 20px;
+  border:none;border-radius:18px;cursor:pointer;
+  font-family:inherit;font-size:16.5px;font-weight:700;color:#fff; /* r98: one primary-button size (16.5px, the preview primary) */
+  background:#0B1F14; /* r98: preview .btn-primary — ink */
+  box-shadow:0 14px 26px rgba(11,31,20,.25);
+  transition:transform .15s var(--ease),opacity .2s;
 }
-.btn:active{transform:scale(.98);background:var(--orange-d)}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn svg{width:22px;height:22px;stroke:#0b1220}
-.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
-.btn.ghost svg{stroke:var(--text)}
-.btn.green{background:var(--green)}
-.btn.red{background:var(--red);color:#fff}
-.btn.red svg{stroke:#fff}
-.btn.sm{min-height:48px;font-size:16px}
-.btnrow{display:flex;gap:10px}
+.btn:active{transform:scale(.965)}
+.btn:hover{opacity:.92} /* r98: opacity, not a brightness filter — motion stays transform/opacity only */
+:focus-visible{outline:2px solid var(--lime-deep);outline-offset:2px} /* r98: one shared keyboard focus state */
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none} /* r98: the preview's disabled opacity */
+.btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost svg{stroke:var(--ink)}
+.btn.sm{min-height:40px;font-size:14px;padding:8px 16px;width:auto;border-radius:12px}
+.btn.accept{background:#B9F34C;color:#0B1F14;box-shadow:0 14px 28px rgba(123,196,30,.4)} /* r98: preview ACCEPT — lime, ink text */
+.btn.accept.accepted{background:#7BC41E;color:#0B1F14}
+.btn.danger{background:var(--danger);color:#fff}
+.btnrow{display:flex;gap:10px;margin-top:14px}
 .btnrow .btn{flex:1}
 
-/* giant online toggle */
-.toggle-big{
-  width:100%;border:none;cursor:pointer;border-radius:20px;
-  min-height:96px;font-size:24px;font-weight:900;letter-spacing:.3px;
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  background:#232f47;color:var(--muted);border:2px solid var(--line);
-  margin-bottom:14px;
-}
-.toggle-big .tdot{width:22px;height:22px;border-radius:50%;background:var(--muted)}
-.toggle-big.online{background:var(--green);color:#05240f;border-color:var(--green)}
-.toggle-big.online .tdot{background:#05240f;box-shadow:0 0 0 5px rgba(5,36,15,.25)}
-.toggle-big:active{transform:scale(.98)}
+/* ---------- top bar + tabs ---------- */
 
-/* ---------- inputs ---------- */
-.field{margin-bottom:14px}
-.field label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px}
-.input,select.input,textarea.input{
-  width:100%;min-height:var(--tap);
-  background:var(--bg2);border:1px solid var(--line);border-radius:12px;
-  color:var(--text);font-size:18px;padding:14px 16px;
-  font-family:inherit;
-}
-.input:focus{outline:2px solid var(--orange);border-color:var(--orange)}
-.input::placeholder{color:#5b6b87}
-.phonewrap{display:flex;gap:10px}
-.phonewrap .cc{flex:0 0 72px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:18px}
-.otp{letter-spacing:8px;text-align:center;font-size:26px;font-weight:800}
+/* ---------- bottom tabs ---------- */
+.bottomtabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  max-width:520px;margin:0 auto;background:var(--paper);border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bottomtabs .tab{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;
+  gap:3px;padding:8px 4px;border-radius:12px;color:var(--muted);text-decoration:none;
+  font-size:11.5px;font-weight:700}
+.bottomtabs .tab .tic{position:relative;display:flex}
+.bottomtabs .tab svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.75}
+.bottomtabs .tab.active{color:#000000}
 
-/* ---------- delivery cards ---------- */
-.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
-.dcard .rest{font-size:20px;font-weight:800;margin:0 0 4px}
-.dcard .addr{color:var(--muted);font-size:15px;margin:0 0 10px}
-.specs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.spec{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700}
-.spec b{color:var(--orange)}
-.stepbar{display:flex;gap:6px;margin:12px 0}
-.step{flex:1;height:8px;border-radius:4px;background:var(--line)}
-.step.done{background:var(--green)}
-.callbtn{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:800;font-size:17px;text-decoration:none;padding:12px 0}
-.callbtn svg{width:22px;height:22px;stroke:var(--blue)}
-.photo-preview{width:100%;border-radius:12px;margin:10px 0;border:1px solid var(--line);display:block}
-input[type=file].photopick{display:none}
-.photopick-label{display:flex;align-items:center;justify-content:center;gap:10px;min-height:var(--tap);border:2px dashed var(--line);border-radius:14px;color:var(--muted);font-weight:700;font-size:16px;cursor:pointer;margin:10px 0}
-.photopick-label svg{width:24px;height:24px;stroke:var(--muted)}
+/* ---------- forms ---------- */
+.field{margin:0 0 14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.input{width:100%;min-height:var(--tap);padding:12px 14px;font-size:16px;font-family:inherit;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.input:focus{outline:2px solid #7BC41E;outline-offset:0;border-color:#7BC41E;box-shadow:0 0 0 4px rgba(185,243,76,.35)}
+.input.otp{font-size:22px;letter-spacing:.35em;text-align:center;font-weight:700}
+.phonewrap{display:flex;align-items:center;gap:0}
+.phonewrap .cc{flex:none;min-height:var(--tap);display:flex;align-items:center;padding:0 12px;
+  background:var(--canvas);border:1px solid var(--line);border-right:none;
+  border-radius:14px 0 0 14px;font-weight:700;color:var(--ink-2)}
+.phonewrap .input{border-radius:0 14px 14px 0}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+select.input{appearance:none}
 
-/* ---------- tabs ---------- */
-.tabbar{
-  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:520px;z-index:20;
-  display:flex;background:rgba(14,22,38,.98);border-top:1px solid var(--line);
-  padding:8px 4px calc(10px + env(safe-area-inset-bottom));
-}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:700;position:relative;min-height:64px;justify-content:center}
-.tab svg{width:26px;height:26px;stroke:currentColor}
-.tab.active{color:var(--orange)}
-.tab .badge{position:absolute;top:4px;right:calc(50% - 26px);background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 6px}
-
-/* ---------- states ---------- */
-.empty{text-align:center;padding:48px 20px;color:var(--muted)}
-.empty svg{width:64px;height:64px;stroke:#3b4d6e;margin-bottom:12px}
-.empty p{font-size:17px;margin:8px 0 0}
-.spinner{width:52px;height:52px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--orange);animation:spin 1s linear infinite;margin:24px auto}
+/* ---------- auth / onboarding / approval ---------- */
+.authwrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:32px 24px;max-width:400px;margin:0 auto;width:100%}
+/* r107 (fix 5): the OTP step pins to the very bottom (the phone step stays
+   centred). The class is added when the OTP step shows, removed going back. */
+.authwrap.otp-on{justify-content:flex-end;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#step-otp{margin-top:auto} /* r107: belt-and-braces — the OTP block absorbs any free space above it, so it sits at the bottom even if the class is missed */
+.authwrap .logo{display:flex;align-items:center;justify-content:center;width:64px;height:64px;
+  margin:0 auto 18px;border-radius:20px;background:var(--gold-soft);color:var(--gold-deep)}
+.authwrap .logo svg{width:32px;height:32px;stroke:currentColor;stroke-width:1.5}
+.authwrap h1{text-align:center;font-size:28px}
+.authwrap .tag{text-align:center;color:var(--muted);margin:6px 0 26px;font-size:15px}
+.authwrap .btn{margin-top:6px}
+/* ---------- r98: preview login / OTP ---------- */
+.auth-title{font-family:var(--font-display);font-weight:800;font-size:29px;line-height:1.08;letter-spacing:-.015em;margin:0 0 8px}
+.auth-sub{font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:0 0 20px}
+.authwrap .field .input{border-radius:18px;padding:15px 16px;border-width:1.5px}
+.authwrap .phonewrap .cc{font-size:18px;font-weight:800;border-right:1px solid var(--line)}
+.authwrap .phonewrap .input{font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:.06em}
+.authwrap .phonewrap .input::placeholder{color:#B9B2A0}
+.authwrap .input:focus{border-color:var(--ink)}
+.backbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,31,20,.10);font-size:18px;font-weight:800;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 4px}
+.keypad .key{background:transparent;border:none;border-radius:14px;padding:8px 0 5px;font-family:var(--font-display);font-weight:700;font-size:23px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1}
+.keypad .key:active{background:var(--orange-soft);transform:scale(.94)}
+.keypad .key-sub{font-family:Manrope,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.24em;color:#A79E88;margin-top:3px}
+.keypad .key.blank{pointer-events:none}
+/* r100: min-width:0 on the boxes below — inputs refuse to shrink past
+   their built-in size, so the 6-box row overflowed off a 390px phone. */
+.otp6{display:flex;gap:10px;margin:6px 0 4px}
+.otp6 .otp-box{flex:1;min-width:0;height:64px;border-radius:17px;background:#fff;border:1.5px solid var(--line);font-family:var(--font-display);font-weight:800;font-size:27px;text-align:center;color:var(--ink);padding:0}
+.otp6 .otp-box.filled{border-color:var(--ink);transform:translateY(-2px)}
+.otp6 .otp-box.next{border-color:var(--lime-deep);box-shadow:0 0 0 4px rgba(185,243,76,.35)}
+.sms-pill{display:none;background:var(--ink);border-radius:18px;padding:13px 15px;color:#fff;margin:0 0 16px;cursor:pointer;animation:slideDown .55s cubic-bezier(.2,1.2,.3,1)}
+.sms-pill.show{display:block}
+.sms-pill .sms-top{display:flex;align-items:center;gap:10px}
+.sms-pill .sms-ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:18px}
+.sms-pill .sms-from{font-size:12px;font-weight:700;opacity:.75}
+.sms-pill .sms-body{font-size:13px;font-weight:600;margin-top:6px;line-height:1.45}
+.sms-pill .sms-fill{color:var(--lime);font-size:12px;font-weight:800;margin-top:8px}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.lime-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);animation:dotPulse 1.6s infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.auth-fine{font-size:12px;text-align:center;color:var(--muted);margin-top:12px}
+/* ---------- r98: preview Home (screen 3) ---------- */
+.earn-pill{position:absolute;top:56px;right:12px;left:auto;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:7px 12px 7px 8px;box-shadow:0 8px 20px rgba(11,31,20,.28);z-index:5} /* r98: was top:12px — the exact spot of the Slots pill */
+.earn-pill .ep-coin{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:15px}
+.earn-pill .ep-col{display:flex;flex-direction:column;line-height:1.15}
+.earn-pill .ep-lbl{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.65)}
+.earn-pill .ep-amt{font-family:var(--font-display);font-weight:800;font-size:16.5px;color:var(--lime)}
+.pv-home-card{background:var(--paper);border-radius:26px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(11,31,20,.12)} /* r98: solid paper, not .97 white */
+.pv-status-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.pv-dot{width:10px;height:10px;border-radius:50%;background:#C9C2B2;flex:none}
+.pv-dot.on{background:var(--lime-deep);box-shadow:0 0 0 4px rgba(123,196,30,.25)}
+.pv-status{font-size:15.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0} /* r98: the demand chip can't push the status row */
+.pv-demand{margin-left:auto;background:rgba(245,166,35,.16);color:var(--ink);font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap} /* r98: ink text on the amber tint */
+.pv-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pv-tile{background:var(--paper-2);border-radius:16px;padding:11px 10px;text-align:center}
+.pv-tile b{display:block;font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink)}
+.pv-tile span{font-size:11px;font-weight:600;color:var(--ink-soft)}
+.pv-today-row{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 12px}
+.pv-today-row span{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.pv-today-row b{font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--ink)}
+.pv-go{width:100%;border:none;border-radius:20px;padding:19px;font-family:var(--font-display);font-weight:800;font-size:21px;cursor:pointer;transition:transform .15s ease,opacity .2s ease}
+.pv-go:active{transform:scale(.965)}
+.pv-go.offline{background:#E7E0CE;color:#8A8271}
+.pv-go.online{background:var(--lime);color:var(--ink);box-shadow:0 14px 28px rgba(123,196,30,.35)} /* r98: no font-size here — the base 21px stands */
+.spinner{width:40px;height:40px;margin:18px auto;border-radius:50%;
+  border:4px solid var(--line);border-top-color:#7BC41E;
+  animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.center{text-align:center;padding:40px 20px}
-.errbox{background:var(--red-soft);border:1px solid rgba(240,82,79,.4);color:#ffb4b3;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-weight:600}
-.okbox{background:var(--green-soft);border:1px solid rgba(34,197,94,.4);color:#a7f3c9;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-weight:600}
+.stepbar{display:flex;gap:8px;margin:0 0 24px}
+.stepbar .step{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.stepbar .step.done{background:var(--green)}
 
-/* ---------- toast ---------- */
-#toast-root{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;width:min(92vw,480px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{background:#1c2942;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px 16px;font-weight:600;font-size:16px;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:tin .25s ease-out}
-.toast.err{border-color:var(--red);background:#2a1620}
-.toast.ok{border-color:var(--green);background:#12281c}
-@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
+/* ---------- cards: quiet, flat ---------- */
+.dcard,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:0 0 12px;max-width:100%;box-sizing:border-box;overflow:hidden}
+.hr{height:1px;background:var(--line);margin:12px 0}
 
-/* ---------- auth ---------- */
-.authwrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 20px;max-width:440px;margin:0 auto;width:100%}
-.authwrap .logo{width:84px;height:84px;border-radius:24px;background:var(--orange);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
-.authwrap .logo svg{width:52px;height:52px;stroke:#0b1220}
-.authwrap h1{text-align:center;font-size:30px;margin:0 0 6px}
-.authwrap .tag{text-align:center;color:var(--muted);margin:0 0 28px;font-size:16px}
+/* ---------- home: map stage + sheet ---------- */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);
+  margin-right:6px;animation:blink 1.6s ease infinite}
+
+/* ---------- available: compact offer rows ---------- */
+.avail-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.avail-count{font-size:13px;font-weight:700;color:var(--gold-deep)}
+.dcard.offer{padding:16px}
+.oe-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.oe-rest{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.oe-meta{font-size:13px;color:var(--muted);margin-top:3px}
+.oe-pay{text-align:right;flex:none}
+.oe-pay .oe-value{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.oe-pay .oe-cap{font-size:11.5px;font-weight:700;color:var(--gold-deep)}
+.route{position:relative;margin:12px 0 4px}
+.route::before{content:"";position:absolute;left:4px;top:16px;bottom:16px;width:2px;
+  background:var(--line);border-radius:2px}
+.rt-stop{display:flex;gap:11px;padding:6px 0;position:relative}
+.rt-tx{flex:1;min-width:0}
+.rt-dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;position:relative;z-index:1}
+.rt-dot.pick{background:#0B1F14} /* r98: preview pickup dot — ink */
+.rt-dot.drop{background:#E4572E} /* r98: preview drop pin is red */
+.rt-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.rt-v{font-weight:700;font-size:15px;margin-top:1px}
+.rt-a{font-size:13px;color:var(--muted);margin-top:1px}
+.dcard.offer .btn{margin-top:12px}
+/* new-offer arrival pulse: transform/opacity only, once */
+@keyframes offerin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dcard.offer.arrive{animation:offerin .28s var(--ease)}
+.waiting-hero{text-align:center;padding:56px 24px;color:var(--muted)}
+.waiting-hero .radar{font-size:44px;margin-bottom:10px}
+.waiting-hero b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
+/* r83: bare I.* icons in empty states rendered 300x150 invisible (no size
+   and no stroke rule) — the "No active deliveries" text sat ~150px below
+   the header under a huge invisible box. Size + stroke them. */
+.empty svg{width:56px;height:56px;stroke:currentColor}
+
+/* ---------- active: mission rows ---------- */
+.callrow{display:flex;gap:10px;margin-top:12px}
+.callbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.callbtn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.75}
+.step-action{margin-top:14px}
+.cod-hero{text-align:center;padding:6px 0 12px}
+.ch-label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.ch-value{font-size:38px;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.ch-sub{font-size:13px;color:var(--muted)}
+.codbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.cashcheck{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}
+.cashcheck input{width:22px;height:22px;accent-color:var(--green)}
+.photopick{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.photopick-label{display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--tap);border:1px dashed var(--line);border-radius:14px;cursor:pointer;
+  font-weight:700;font-size:15px;color:var(--ink-2);margin-bottom:10px;background:var(--canvas)}
+.photopick-label svg{width:22px;height:22px;stroke:currentColor;flex:none}
+.photo-preview{width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+
+/* ---------- profile ---------- */
+.prof-top{display:flex;align-items:center;gap:13px;padding:4px 2px 14px}
+.avatar-wrap{position:relative;flex:none}
+#rider-avatar,.avatar-ph{width:64px;height:64px;border-radius:50%;object-fit:cover;
+  background:var(--gold-soft);display:flex;align-items:center;justify-content:center;
+  color:var(--gold-deep);border:1px solid var(--line)}
+.avatar-ph svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.5}
+.avatar-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.avatar-cam svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.75}
+.avatar-cam::after{content:'';position:absolute;inset:-8px} /* r98: 44px tap target, 28px visual */
+.loc-pin{display:inline-flex;vertical-align:-3px;margin-right:6px}.loc-pin svg{width:18px;height:18px;stroke:currentColor} /* r98: pin SVG for the GPS button — no emoji */
+.profname{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.prof-rating{color:var(--gold-deep);font-weight:800;font-size:14px;margin-top:2px}
+.stat-strip{display:flex;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r);margin:0 0 8px;overflow:hidden}
+.stat{flex:1;text-align:center;padding:12px 6px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.stat span{font-size:10.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.earn-hero{padding:8px 2px 4px}
+.totals3{display:flex;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r);margin:14px 0;overflow:hidden}
+.total-box{flex:1;text-align:center;padding:12px 6px}
+.total-box+.total-box{border-left:1px solid var(--line)}
+.total-box .v{font-size:18px;font-weight:800}
+.total-box .l{font-size:10.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.07em;
+  font-weight:600;margin-top:2px}
+.sumgrid{display:flex;gap:10px;margin:0 0 12px}
+.sumbox{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px}
+.sumbox .v{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.sumbox .l{font-size:10.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.07em;
+  font-weight:600;margin-top:3px}
+#cod-card{margin:0 0 8px}
+.quest-nudge{display:flex;gap:12px;align-items:center;background:var(--gold-soft);
+  border:1px solid #f0dcae;border-radius:var(--r);padding:13px 14px;margin:0 0 12px}
+.qn-ico{font-size:26px}
+.qn-main{flex:1;min-width:0}
+.qn-title{font-weight:800;font-size:15px}
+.qn-sub{font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.qbar{height:6px;border-radius:6px;background:#EFE9DA;overflow:hidden} /* r98: was off-palette tan */
+.qfill{height:100%;border-radius:6px;background:#7BC41E}
+/* (no width transition: quest bars are rebuilt via innerHTML with their final
+   width, so a width transition would never animate — and width isn't composited) */
+.quest{border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 10px;background:var(--paper)}
+.qbonus{font-weight:800;color:var(--gold-deep)}
+.qdone{color:var(--green-ink);font-weight:700}
+.slots{display:flex;gap:6px;margin-top:8px}
 
 /* ---------- modal ---------- */
-.modalback{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.modal{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:520px;max-height:88vh;overflow:auto}
-.modal h2{margin:0 0 14px;font-size:21px}
-
-/* ---------- earnings ---------- */
-.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.sumbox{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
-.sumbox .v{font-size:24px;font-weight:800;color:var(--orange)}
-.sumbox .l{font-size:13px;color:var(--muted);margin-top:4px}
-.earnrow{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
-.earnrow:last-child{border-bottom:none}
-.earnrow .amt{margin-left:auto;font-weight:800;font-size:18px;color:var(--green);white-space:nowrap}
-.dates{display:flex;gap:10px}
-.dates .field{flex:1;margin-bottom:10px}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
-.kv:last-child{border-bottom:none}
-.kv .k{color:var(--muted)}
+.modalback{position:fixed;inset:0;z-index:60;background:rgba(33,26,18,.45);
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.modal{background:var(--paper);border-radius:20px 20px 0 0;width:100%;max-width:520px;
+  max-height:88vh;overflow-y:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));
+  animation:sheetUp .55s var(--ease)} /* r98: one sheet animation (sheetUp .55s) */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;font-size:15px}
+.kv .k{color:var(--muted);font-weight:600}
 .kv .v{font-weight:700;text-align:right}
-.hr{height:1px;background:var(--line);margin:14px 0}
-a{color:var(--orange)}
+
+/* ---------- toast ---------- */
+#toast-root{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));
+  z-index:75;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none} /* r98: above the takeover (70), below the header */
+.toast{background:var(--ink);color:#fff;font-size:14.5px;font-weight:600;
+  padding:12px 18px;border-radius:12px;max-width:min(92vw,420px);text-align:center;
+  animation:offerin .22s var(--ease)}
+.toast.ok{background:var(--green)}
+.toast.err{background:var(--danger)}
+
+/* r96: SOS REMOVED entirely (user direction Nov 29) — no red SOS anywhere.
+   Safety is a shield in Profile (Menu). The old SOS clearance
+   paddings below stay: they keep the last row clear of the tab bar. */
+
+/* ---------- states ---------- */
+.skel{border-radius:12px;background:var(--line);min-height:64px;margin:0 0 10px;
+  animation:skpulse 1.4s ease infinite}
+@keyframes skpulse{0%,100%{opacity:.55}50%{opacity:1}}
+.errbox{background:var(--danger-soft);border:1px solid #f3c4bd;color:#8f2b20;
+  border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 12px}
+.okbox{background:var(--green-soft);border:1px solid #bfe0cb;color:var(--green-ink);
+  border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px}
+.capbar{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}
+.reward-loop{font-size:13px;color:var(--muted)}
+
+/* misc */
+.switch{position:relative;width:48px;height:28px;flex:none;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch .tk{position:absolute;inset:0;border-radius:999px;background:var(--line)}
+.switch .tk::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
+  border-radius:50%;background:#fff;transition:transform .18s var(--ease)}
+.switch input:checked+.tk{background:var(--green)}
+.switch input:checked+.tk::after{transform:translateX(20px)}
+.slots .slot{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.slots .slot.used{background:#7BC41E}
+.quest .qbar{margin-top:10px}
+
+/* press feedback on tappable rows/cards */
+@media(hover:hover){
+  .tab:hover{background:var(--canvas)}
+  .callbtn:hover{background:var(--canvas)}
+}
+@media(min-width:900px){
+  #app{max-width:720px}
+  /* r85: page horizontal padding is 24px here — --page-pad-x follows, and
+     .sos-fab's margin (padding + 14px) follows with it. */
+  :root{--page-pad-x:24px}
+  .page{padding:20px var(--page-pad-x) 96px}
+  .earnview,.profview{margin-top:-20px} /* r98: desktop page top padding is 20px, not 16px (r107: both panels now) */
+  .page.flush{padding:0 24px 96px}
+  .modal{align-self:center;border-radius:20px;margin:40px 0}
+}
+
+/* ---------- offer takeover: full-screen new-delivery alert ----------
+   The whole screen becomes the offer when one lands (DoorDash-Dasher style):
+   payout hero, schematic route, stops, Decline pill, big Accept + countdown.
+   No map imagery until the real Maps key lands — the route graphic is a
+   stylized schematic, not geography. Arrival-only animation, never replays. */
+#takeover-root:empty{display:none}
+.takeover{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);
+  display:flex;align-items:flex-end;justify-content:center;animation:fadein .22s ease}
+@media(min-width:560px){.takeover{align-items:center;padding:24px}}
+
+/* Trip card: multi-restaurant order grouping */
+
+/* Premium trip timeline — "On the Way" */
+.trip-timeline { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.tt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tt-title { font-weight: 800; font-size: 15px; }
+.tt-payout { background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-weight: 800; font-size: 14px; }
+.tt-progress { height: 4px; background: #f0f0f0; border-radius: 2px; margin-bottom: 16px; overflow: hidden; }
+.tt-bar { height: 100%; width: 100%; background: #7BC41E; border-radius: 2px; transform-origin: left center; transition: transform 0.3s ease; }
+.tl { position: relative; }
+.tl-stop { display: flex; gap: 12px; align-items: flex-start; }
+.tl-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #ddd; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0; z-index: 1; }
+.tl-stop.done .tl-dot { background: var(--green); border-color: var(--green); }
+.tl-stop.next .tl-dot { border-color: #000000; box-shadow: 0 0 0 4px rgba(0,0,0,.12); }
+.tl-stop.customer .tl-dot { border-color: #ddd; }
+.tl-stop.customer.next .tl-dot { border-color: var(--green); box-shadow: 0 0 0 4px rgba(46,125,50,0.15); }
+.tl-body { flex: 1; padding-bottom: 4px; }
+.tl-name { font-weight: 700; font-size: 15px; }
+.tl-addr { font-size: 13px; color: #666; margin-top: 2px; }
+.tl-action { font-size: 13px; color: #7BC41E; font-weight: 700; margin-top: 4px; }
+.tl-stop.customer .tl-action { color: var(--green); }
+.tl-line { width: 2px; background: #eee; margin-left: 13px; height: 20px; }
+.tl-stop.done + .tl-line { background: var(--green); }
+
+/* Rider registration (2026-10-15) */
+.regwrap{max-width:520px}
+.reg-progress{margin:16px 0 20px}
+.reg-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.reg-fill{height:100%;width:100%;background:#7BC41E;border-radius:99px;transform-origin:left center;transition:transform .3s ease}
+.reg-steps{display:flex;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+.reg-steps span{flex:1;text-align:center;padding:4px 2px;border-radius:8px}
+.reg-steps span.on{color:var(--ink);font-weight:700;background:var(--chip)}
+.reg-steps span.done{color:var(--green)}
+.reg-nav{display:flex;gap:10px;margin-top:18px}
+.reg-nav .btn{flex:1}
+.reg-photo{margin-top:6px}
+.reg-preview{display:flex;align-items:center;gap:10px;margin-top:8px}
+.reg-preview img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.regwrap select.input{appearance:auto}
+.regwrap textarea.input{resize:vertical;min-height:64px}
+
+/* ================= MAPS TAB (ported 20261017r01) ================= */
+.maps-map { position: absolute; inset: 0; background: #e5e3df; }
+.maps-map.map-fade { opacity: 0; transition: opacity .5s ease; }
+.maps-map.map-live { opacity: 1; }
+.maps-status { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.7); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; z-index: 5; display: none; }
+.maps-status:not(:empty) { display: block; }
+/* Location-status line (last updated / live tracking) on the Maps tab */
+.maps-locline{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.7);color:#fff;padding:6px 12px;border-radius:16px;font-size:12px;z-index:5;display:none}
+.maps-locline:not(:empty){display:block}
+/* Turn-by-turn banner */
+.tbb-swap{animation:tbbSwap .25s ease}
+@keyframes tbbSwap { 0% { transform: translateX(8px); opacity: .5; } 100% { transform: translateX(0); opacity: 1; } }
+
+
+/* Home mini-map */
+#home-mini-map { width: 100%; height: 180px; border-radius: 12px; background: #e5e3df; overflow: hidden; }
+#home-mini-map.map-fade { opacity: 0; transition: opacity .5s ease; }
+#home-mini-map.map-live { opacity: 1; }
+
+/* ---------- Black UI Home (user-approved) ---------- */
+/* Rider Home 2.0 — clean, light, premium */
+.rh{padding:var(--page-pad);display:flex;flex-direction:column;gap:16px;max-width:100%;box-sizing:border-box}
+.rh-head{display:flex;align-items:center;justify-content:space-between}
+.rh-greet{min-width:0}
+.rh-hi{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.rh-mapwrap{position:relative;border-radius:24px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
+.rh-map{width:100%;height:200px;border-radius:24px;overflow:hidden}
+.rh-map > div{border-radius:24px !important;overflow:hidden !important}
+.rh-live{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:13px;border:1px solid #f0f0f0;cursor:pointer} /* r94 (h): the location chip opens the location picker */
+.rh-live b{font-weight:600;flex-shrink:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* r98: the chip text ellipsises instead of wrapping/growing */
+.rh-pulse{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none;animation:rhPulse 1.6s ease-in-out infinite}
+@keyframes rhPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Best-of-best Active Orders card */
+.dcard.active-premium{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:16px;margin-bottom:12px;max-width:100%;box-sizing:border-box;overflow:hidden}
+.ap-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ap-status{display:flex;align-items:center;gap:6px}
+.ap-pulse{width:8px;height:8px;border-radius:50%;background:#16a34a;animation:apPulse 1.5s ease-in-out infinite}
+@keyframes apPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.ap-active{font-size:11px;font-weight:700;color:#16a34a;letter-spacing:1px}
+.ap-order{font-size:12px;color:#999}
+.ap-payout{font-size:18px;font-weight:700;color:#16a34a}
+.ap-rest{font-size:20px;font-weight:700;color:#111;margin-bottom:4px}
+.ap-mission{font-size:14px;color:#666;margin-bottom:12px}
+.ap-progress{display:flex;align-items:center;margin:12px 0;max-width:100%;overflow:hidden}
+.ap-step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
+.ap-dot{font-size:16px}
+.ap-step.done .ap-dot{color:#16a34a}
+.ap-step.current .ap-dot{color:#000000}
+.ap-step.upcoming .ap-dot{color:#ccc}
+.ap-label{font-size:10px;color:#666;text-align:center;max-width:72px}
+.ap-step.current .ap-label{color:#111;font-weight:600}
+.ap-line{flex:1;height:2px;background:#e8e8e8;margin:0 4px;margin-bottom:20px}
+.ap-route{margin:12px 0}
+.ap-stop{display:flex;gap:10px;margin-bottom:10px}
+.ap-nav{width:100%;background:#000000;color:#fff;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:600;margin-top:12px}
+/* r88: overflow-x:hidden on BODY made body a scroll container
+   (computed overflow-y:auto), and body is the NEAREST scroll
+   container for .sos-fab — so the sticky button stuck to body's
+   never-scrolling scrollport instead of the viewport and rode UP
+   with the window scroll (r87 watch: SOS y 725-776 at max scroll,
+   222px above the viewport bottom, amount still hidden). overflow-x:
+   clip creates NO scroll container, so the SOS sticks to the
+   viewport and stays glued 140px above the bottom through the
+   whole scroll. html keeps overflow-x:hidden (viewport-level). */
+html{overflow-x:hidden;max-width:100vw}
+body{overflow-x:clip;max-width:100vw}
+
+/* Multi-order stop counter */
+
+/* Aggressive overflow guard (r52) */
+.page > *{max-width:100%;box-sizing:border-box}
+.dcard,.card,.rh-mapwrap{max-width:100%!important;box-sizing:border-box!important} /* r98: hero deleted with the dead block */
+
+
+/* Earnings page */
+.b-earn{background:#fff;border:1px solid #f0f0f0;border-radius:24px;padding:22px}
+.b-earn-lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.b-earn-val{font-size:52px;font-weight:800;color:var(--ink)} /* r95: big number ink */
+.b-earn-sub{font-size:14px;color:var(--ink-soft)}
+
+/* Rider Maps 3.0 — no orders: 100% map; orders: turn top, map, details bottom */
+/* r80: was calc(100dvh - 96px) inside .page.flush (96px bottom pad) under a
+   ~70px header — ~70px too tall, so the bottom order card's Navigate button
+   slid under the fixed bottom tab bar. 70 + 96 = 166. */
+.rmaps{display:flex;flex-direction:column;height:calc(100dvh - 166px);max-width:100%;box-sizing:border-box}
+.rmaps-mapwrap{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--paper-2)}
+.rmaps-map{position:absolute;inset:0;width:100%;height:100%}
+.rmaps-stops{position:absolute;top:12px;right:12px;left:12px;align-items:flex-end;display:flex;flex-direction:column;gap:8px;z-index:5;max-height:70%;overflow-y:auto} /* r95: full-width container, pills right-aligned — the pills used to clip at the right viewport edge at ~500px */
+.rmaps-stop{display:flex;align-items:center;gap:8px;background:#fff;border:none;border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:600}
+.rmaps-stop-n{width:24px;height:24px;border-radius:50%;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.rmaps-stop.cur{background:#fff} /* r94 (d): pure white — the cream read as a pale beige Drop pill on desktop at HOLD 3 (the Drop is the current stop); the current stop is still marked by its blue number circle. */
+.rmaps-stop.cur .rmaps-stop-n{background:#000000;color:#fff}
+.rmaps-stop.done{opacity:1} /* r93: the completed pill must stay fully opaque — at .55 the map labels/POI icons showed through it and collided with its text (r92 watch, HOLD 2: no white pill, green check over "Penusila Stores", "Pickup" over a blue POI icon). The green check still marks it done. */
+.rmaps-stop.done .rmaps-stop-n{background:#16a34a;color:#fff}
+.rmaps-stop-l{white-space:nowrap}
+/* r96: the r94 48px narrowing stays removed — the SOS is gone entirely,
+   so the sheet buttons are full width. */
+/* r94 (h): location picker — suggestion rows (full-width, stacked, same left
+   edge, like the customer app's b884 fix). */
+.loc-suggest{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.loc-sug{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit}
+.loc-sug b{font-size:14px;font-weight:700;color:var(--ink)}
+.loc-sug span{font-size:12px;color:var(--ink-3)}
+.loc-sug:active{background:var(--canvas)}
+.loc-sug:disabled{opacity:.55}
+.rh-live-set{font-size:12px;font-weight:700;color:#7BC41E;flex:none}
+.home-legend{top:56px} /* r91: 8px below the slots pill (top:12px, ~36px tall) */
+.rmaps-order-eta{font-size:14px;font-weight:800;color:var(--ink);margin-top:2px} /* r95: ETA ink */ /* r91: GPS-free ETA in the Maps bottom card */
+.rmaps-edge{position:absolute;bottom:12px;right:12px;display:flex;gap:8px;z-index:5}
+.rmaps-ebtn{width:44px;height:44px;border-radius:50%;background:#fff;border:none;font-size:18px;display:flex;align-items:center;justify-content:center}
+.rmaps-ebtn.primary{background:#000000;color:#fff;border-color:#000000}
+.rmaps-turn{display:flex;align-items:center;gap:12px;background:#fff;border:none;padding:10px 20px}
+.rmaps-turn-icon{font-size:28px;flex:none}
+.rmaps-turn-text{flex:1;min-width:0}
+.rmaps-turn-dist{font-size:17px;font-weight:800}
+.rmaps-turn-instr{font-size:14px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmaps-turn-eta{text-align:right;flex:none}
+.rmaps-turn-then{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmaps-eta-t{font-size:17px;font-weight:800;color:var(--ink)} /* r95: ETA ink */
+.rmaps-eta-s{font-size:12px;color:var(--ink-soft)}
+.rmaps-order{background:#fff;border:none;padding:12px 20px;display:flex;flex-direction:column;gap:10px}
+/* r106: the current stop's order details — order number, dishes, collect, payout (Maps expanded bar + Home trip sheet). */
+.od-block{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.od-num{font-size:13px;font-weight:800;color:var(--ink)}
+.od-dishes{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.od-dish{display:flex;gap:8px;font-size:14px;color:var(--ink)}
+.od-qty{font-weight:800;flex:none}
+.od-name{flex:1;min-width:0}
+.od-rows{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.od-row{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft)}
+.od-row b{color:var(--ink);font-weight:800}
+.rmaps-ord-row{display:flex;gap:12px;align-items:flex-start;opacity:.55}
+.rmaps-ord-row.hl{opacity:1}
+.rmaps-ord-ico{font-size:20px;flex:none}
+.rmaps-ord-lbl{font-size:15px;font-weight:700}
+.rmaps-ord-addr{font-size:14px;color:var(--ink-soft);margin-top:2px} /* r98: preview ink-soft, not grey */
+
+
+.rh-streak{font-size:18px;margin-left:4px}
+.oe-score{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;flex:none}
+.oe-score.good{background:#16a34a}
+.oe-score.ok{background:#eab308}
+.oe-score.poor{background:#ef4444}
+.oe-rest{display:flex;align-items:center}
+
+.rh-extra{margin-top:4px}
+.rh-sec-t{font-size:15px;font-weight:800;margin-bottom:8px}
+.rh-lb-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px} /* r98: preview line, not grey */
+.rh-lb-row.me{font-weight:800;color:#000000}
+.rh-lb-rank{width:24px;font-weight:800;color:var(--ink-soft)} /* r98: preview ink-soft, not grey */
+.rh-lb-name{flex:1}
+.rh-lb-earn{font-weight:700}
+.rh-hs-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px} /* r98: preview line, not grey */
+
+.rh-peak-now{background:var(--green-soft);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px} /* r98: was off-palette green */
+.rh-peak-soon{background:rgba(245,166,35,.18);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px} /* r98: was off-palette brown */
+.quickrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.qreply{background:var(--paper-2);border:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink)} /* r98: paper-2 + ink, not grey */
+.qreply:disabled{opacity:.5}
+.rh-wr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.rh-wr-cell{background:#f9fafb;border-radius:12px;padding:14px;text-align:center}
+.rh-wr-cell b{display:block;font-size:20px;font-weight:800}
+.rh-wr-cell span{font-size:12px;color:var(--ink-soft)} /* r98: preview ink-soft, not grey */
+
+/* r75: disclosure box for KYC consent (mirrors restaurant app) */
+.notice-box{background:var(--green-soft);border:1px solid rgba(123,196,30,.4);color:var(--ink);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.5} /* r98: was blue — preview lime tint, ink text */
+.notice-box strong{color:var(--ink)}
+
+/* ============================================================
+   R77 — preview design tokens + components (appended; wins ties)
+   ============================================================ */
+
+/* ---------- shared header (shell, persists across tabs) ---------- */
+.r77-head{display:flex;align-items:center;gap:12px;padding:14px 20px 10px;max-width:520px;margin:0 auto;width:100%}
+body.tripmode .r77-head{display:none}
+.hdr-avatar{flex:none;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;
+  background:#000000;color:#fff;font-size:16px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
+.hdr-id{flex:1;min-width:0}
+.hdr-name{font-size:16.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-sub{font-size:12.5px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-sub #hdr-sub{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-dot{width:7px;height:7px;border-radius:50%;background:#c9c0b4;flex:none}
+.hdr-dot.on{background:#0e8a5f}
+.hdr-switch{flex:none;position:relative;width:86px;height:46px;border-radius:999px;border:none;cursor:pointer;
+  background:#d8d0c4} /* r98: no background transition — the knob still slides on transform */
+.hdr-switch.on{background:#0e8a5f}
+.hdr-sw-lbl{position:absolute;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.04em}
+.hdr-sw-lbl.on{left:11px}
+.hdr-sw-lbl.off{right:10px}
+.hdr-switch:not(.on) .hdr-sw-lbl.on,.hdr-switch.on .hdr-sw-lbl.off{display:none}
+.hdr-knob{position:absolute;top:4px;left:4px;width:38px;height:38px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;color:#57504a;
+  transition:transform .32s cubic-bezier(.34,1.4,.44,1);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.hdr-knob svg{width:20px;height:20px;stroke:currentColor}
+.hdr-switch.on .hdr-knob{transform:translateX(40px);color:#0e8a5f}
+.hdr-switch.shake{animation:shk .4s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+
+/* ---------- bottom tabs: 3 tabs ---------- */
+.bottomtabs{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.bottomtabs .tab{font-size:11.5px;font-weight:800;min-height:52px}
+.bottomtabs .tab.active{color:#000000}
+
+/* ---------- toast: dark pill, top ---------- */
+#toast-root{top:56px;bottom:auto}
+.toast{font-size:13.5px;font-weight:700;max-width:86%;background:var(--ink); /* r98: preview ink */animation:toastIn .35s var(--ease)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ---------- Home: map + bottom sheet ---------- */
+.page.flush .rh.r77{padding:0;display:flex;flex-direction:column;gap:0;min-height:calc(100vh - 170px)}
+.r77 .rh-mapwrap{height:340px;flex:none;border:none;border-radius:0}
+.r77 .rh-map{height:100%;border-radius:0}
+/* r80: #home-mini-map{height:180px} (ID selector) beat this class rule, so the
+   map canvas was 180px inside a 340px wrap — tiles on the top half only. */
+.r77 #home-mini-map{height:100%}
+.r77 .rh-map > div{border-radius:0 !important}
+.r77 .rh-live{top:auto;bottom:12px;left:12px}
+.mapchip{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;box-shadow:0 4px 14px rgba(11,31,20,.10)}
+.live-chip{top:12px;left:12px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#c9c0b4;flex:none}
+.live-dot.on{background:#0e8a5f;animation:rhPulse 1.6s ease-in-out infinite}
+.slotschip{top:12px;right:12px}
+.slotschip b{color:#000000}
+.mapchip.recenter{top:auto;bottom:12px;right:12px;width:44px;height:44px;border-radius:50%;padding:0;
+  justify-content:center;font-size:20px;color:#000000;cursor:pointer}
+.mapwrap.naving .mapchip,.mapwrap.naving .slotschip{opacity:0;transition:opacity .3s}
+.sheet{flex:1;background:var(--paper);border-top:1px solid var(--line);border-radius:26px 26px 0 0;
+  margin-top:-22px;position:relative;z-index:6;padding:10px 18px 20px;box-shadow:0 -8px 30px rgba(11,31,20,.08)}
+.grab{width:44px;height:5px;border-radius:99px;background:var(--line-2);margin:0 auto 14px}
+.hsec{animation:sheetUp .55s var(--ease)} /* r98: one section entrance (sheetUp .55s) */
+.sec-stat{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.sec-lbl{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--ink-3)}
+.sec-amt{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:2px}
+.sec-trips{text-align:right}
+.sec-trips-n{font-size:26px;font-weight:800;line-height:1.1;margin-top:2px}
+/* r98: .btn.big-blue DELETED — dead CSS, zero uses in app.js. */
+.btn.dark{background:#0B1F14;color:#fff}
+.searching{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;
+  color:var(--ink-2);padding:10px 0 4px}
+.pulse-ring{width:14px;height:14px;border-radius:50%;border:3px solid #7BC41E;border-top-color:transparent;
+  animation:spin .9s linear infinite;flex:none}
+
+/* trip mode: floating sheet over the full map */
+body.tripmode .rh.r77{min-height:calc(100vh - 60px)}
+body.tripmode .rh.r77 .rh-mapwrap{position:absolute;inset:0;height:auto;z-index:1}
+/* r82 (c): the sheet sat at bottom:10px while the fixed .bottomtabs bar
+   occupies ~68px + safe-area, so the sheet's bottom ~58px slid under the
+   nav and the "I've arrived" button (last element) could never be fully
+   seen or tapped. 78px = 68px bar + 10px gap, plus safe-area. */
+body.tripmode .rh.r77 .sheet{position:absolute;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:8;border-radius:26px;
+  border:none;max-height:62%;overflow-y:auto;box-shadow:0 26px 50px -18px rgba(11,31,20,.5);margin-top:0}
+body.tripmode .rh.r77 .grab{display:none}
+/* r95 (F7): in trip mode the sheet covers the map's bottom-left, where the
+   location chip lives — park it under the Live chip (top:56px) so the rider
+   can still reach "set your location" mid-trip (r94 HOLD 2 watch). */
+body.tripmode .r77 .rh-live{top:56px;bottom:auto;left:12px}
+
+/* ---------- offer sheet ---------- */
+.off-banner{margin-bottom:10px} /* r98: the multi/add-on banner is a full-width block above the restaurant name */
+.off-top{display:flex;gap:12px;align-items:flex-start}
+.off-head{flex:1;min-width:0}
+.off-eyebrow{font-size:11px;font-weight:800;letter-spacing:.09em;color:#5f6368} /* r95: eyebrow grey */
+.off-rest{font-size:19px;font-weight:800;line-height:1.2;margin-top:3px}
+.off-meta{font-size:13px;color:var(--ink-3);margin-top:3px}
+.otimer{position:relative;flex:none;width:58px;height:58px}
+/* ---------- r98: preview offer card (screen 4) ---------- */
+#sec-offer,#sec-addon{animation:sheetUp .55s cubic-bezier(.2,1.15,.3,1)}
+.off-eyebrow{color:var(--lime-deep)}
+.off-rest{font-family:var(--font-display)}
+.pay-amt{font-family:var(--font-display);font-size:31px}
+.obtn-decline{background:#F6E9E2!important;color:#E4572E!important;border-color:transparent!important}
+.obtn-accept{box-shadow:0 14px 28px rgba(123,196,30,.35)}
+.odot.pick{background:#0B1F14}
+.odot.drop.on{background:var(--lime-deep)}
+.pv-meta-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.pv-meta-tile{background:var(--paper-2);border-radius:14px;padding:9px 8px;text-align:center}
+.pv-meta-tile b{display:block;font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink)} /* r98: one tile-value size (17px, like .pv-tile b) */
+.pv-meta-tile span{font-size:11px;font-weight:600;color:var(--ink-soft)}
+.otimer svg{display:block;transform:rotate(-90deg)}
+.otrack{fill:none;stroke:#f0e7dc;stroke-width:5}
+.ofill{fill:none;stroke:#7BC41E;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+.ofill.low{stroke:#E4572E}
+.otnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.multi-banner,.addon-banner{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff; /* r98: preview ink */
+  border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.multi-icos{display:flex;flex:none}
+.multi-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;background:#000000;border:2px solid var(--ink)}
+.multi-ico.c1{background:var(--lime);color:var(--ink);margin-left:-8px} /* r98: preview lime, not brown-orange */
+.multi-tx,.ab-tx{flex:1;min-width:0}
+.multi-t,.ab-t{font-size:14.5px;font-weight:800}
+.multi-s,.ab-s{font-size:11.5px;color:#cfc8bd;margin-top:1px}
+.multi-tag{flex:none;background:#000000;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;
+  padding:5px 8px;border-radius:999px}
+.paybox{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  background:var(--green-soft);border:1.5px solid #bfe8d6;border-radius:18px;padding:11px 14px;margin:12px 0}
+.paybox.static{cursor:default}
+.pay-amt{font-weight:800;color:var(--green);white-space:nowrap} /* r98: the 27px here lost to the 31px rule above — one size now */
+.pay-tx{flex:1;min-width:0}
+.pay-tx b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
+.pay-tx span{display:block;font-size:12px;color:var(--ink-3)}
+.pay-chev{font-size:22px;color:var(--ink-3)}
+.oroute{margin:4px 0 14px}
+.orow{display:flex;gap:10px;padding:7px 0;position:relative}
+.orow + .orow::before{content:"";position:absolute;left:6px;top:-4px;height:8px;border-left:2px dashed #e5dacb}
+.odot{flex:none;width:13px;height:13px;border-radius:50%;margin-top:4px}
+.odot.drop{background:#E4572E} /* r96: red destination pin */
+.odot.drop.on{background:#0e8a5f}
+.orow-k{font-size:14px;font-weight:700}
+.orow-a{font-size:12.5px;color:var(--ink-3)}
+.otag{font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:99px;vertical-align:1px}
+.otag.amber{background:rgba(245,166,35,.16);color:var(--ink)} /* r98: amber tint, ink text */
+.otag.green{background:#e5f6ef;color:#0e8a5f}
+.otag.lime{background:var(--lime);color:var(--ink)} /* r98: was the blue tag (light-blue bg) — preview lime highlight */
+.obtns{display:flex;gap:10px}
+.obtn-decline{flex:none;width:108px}
+.obtn-accept{flex:1}
+.acc-pill{background:rgba(255,255,255,.28);border-radius:99px;padding:2px 9px;font-size:14px}
+
+/* offer pill (off Home) */
+.offer-pill{position:fixed;left:12px;right:12px;bottom:100px;z-index:60;display:flex;align-items:center;gap:10px;
+  width:calc(100% - 24px);max-width:496px;margin:0 auto;background:var(--ink);color:#fff;border:none;border-radius:16px; /* r98: preview ink (offer pill) */
+  padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.3);
+  animation:sheetUp .55s var(--ease)}
+.op-dot{width:9px;height:9px;border-radius:50%;background:#7BC41E;flex:none;animation:rhPulse 1.2s ease-in-out infinite}
+.op-t{flex:1;text-align:left}
+.op-view{color:#7BC41E}
+
+/* ---------- trip mode: stop tracker + stop card ---------- */
+.stoptrack{display:flex;align-items:flex-start;margin:6px 0 14px;overflow-x:auto;padding:2px} /* r98: the 64px right pad was clearance for the Vercel preview toolbar — it does not ship */
+.st-node{flex:none;width:52px;text-align:center}
+.st-circ{width:31px;height:31px;border-radius:50%;margin:0 auto;background:#fff;border:2px solid #e5dacb;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--ink-2)}
+.st-node.done .st-circ{background:#0e8a5f;border-color:#0e8a5f;color:#fff}
+.st-node.cur .st-circ{border-color:#000000;background:#F6F6F6;color:#000000;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+.st-node.drop .st-circ{border-radius:10px}
+.st-lbl{font-size:10px;font-weight:800;color:var(--ink-2);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-bar{flex:1;height:3px;background:#f0e7dc;border-radius:2px;margin-top:15px;min-width:12px}
+.st-bar.done{background:#0e8a5f}
+.stopcard{border-top:1px solid var(--line);padding-top:14px}
+.stop-eyebrow{font-size:11px;font-weight:800;letter-spacing:.09em;color:#5f6368} /* r95: eyebrow grey */
+.stop-row{display:flex;align-items:flex-start;gap:10px;margin:6px 0 10px}
+.stop-title{font-size:20px;font-weight:800;line-height:1.2}
+.stop-sub{font-size:13px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.stop-eta{font-size:13px;font-weight:800;color:var(--ink);margin-top:4px} /* r98: preview ink */ /* r95: ETA ink */ /* r91: GPS-free ETA on the trip sheet */
+.earn-chip{flex:none;background:var(--green-soft);color:var(--green);font-size:14px;font-weight:800;
+  padding:7px 11px;border-radius:999px;white-space:nowrap}
+.trip-primary{font-size:16.5px;font-weight:800;padding:15px}
+.trip-confirm{font-size:16.5px;font-weight:800;padding:16px;margin-top:12px} /* r98: one primary-button size */
+.trip-alldone{text-align:center;padding:22px 0}
+.trip-alldone-t{font-size:18px;font-weight:800}
+
+/* ---------- OTP boxes + cash card ---------- */
+.otp-lbl{font-size:13.5px;font-weight:600;color:var(--ink-2);margin:12px 0 10px}
+
+.otp-bad .otp-box{border-color:#d92d20;animation:shk .4s ease}
+.otp-err{color:#d92d20;font-size:13px;font-weight:700;margin-top:8px}
+.cash-card{background:rgba(245,166,35,.16);border:1.5px solid rgba(245,166,35,.35);border-radius:15px;padding:12px 13px;margin-top:14px} /* r98: the preview amber tint */
+.cashcheck{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;cursor:pointer}
+.cashcheck input{width:26px;height:26px;flex:none;accent-color:#0e8a5f}
+.cashcheck b{font-variant-numeric:tabular-nums}
+
+/* ---------- celebration ---------- */
+@keyframes celPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.confetti{position:absolute;top:-10px;display:block;border-radius:2px;pointer-events:none;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(880px) rotate(660deg);opacity:.9}}
+
+/* ---------- Earnings view ---------- */
+.earnview h1{font-size:24px;font-weight:800}
+.earn-hero77{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);margin-bottom:14px} /* r107: light — white card, ink text (was the black hero) */
+.earn-hero77 .eh77-lbl{color:var(--lime-deep)} /* r107: lime accent for the TODAY label */
+.eh77-lbl{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.85}
+.eh77-val{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.eh77-sub{font-size:13px;font-weight:700;opacity:.92}
+.week-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.week-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.week-head b{font-size:15px;font-weight:800}
+.week-head span{font-size:12.5px;color:var(--ink-3)}
+.ebars{display:flex;gap:6px;align-items:flex-end;height:104px}
+.ebar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.ebar-val{font-size:10.5px;font-weight:800;min-height:14px}
+.ebar-track{width:100%;max-width:30px;height:62px;display:flex;align-items:flex-end}
+.ebar{width:100%;background:#EFE9DA;border-radius:6px 6px 0 0;transition:opacity .45s var(--ease)} /* r98: opacity only — no height transition (motion stays transform/opacity) */
+.ebar.today{background:#7BC41E}
+.ebar-lbl{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:5px}
+.payout-note{display:flex;gap:10px;background:var(--green-soft);border-radius:16px;padding:13px 14px;
+  font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:14px}
+.pn-ico{flex:none;width:20px;height:20px;color:#0e8a5f}
+.pn-ico svg{width:20px;height:20px;stroke:currentColor}
+.today-trips-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.today-trips-card h2{margin-bottom:2px}
+.etrip{border-top:1px solid var(--line);padding:10px 0}
+.etrip:first-of-type{border-top:none}
+.etrip-row{display:flex;align-items:center;gap:10px}
+.etrip[data-has-bd="1"] .etrip-row{cursor:pointer} /* r98: rows without a breakdown do nothing on tap — no pointer */
+.etrip-ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--orange-soft);color:#000000;
+  display:flex;align-items:center;justify-content:center}
+.etrip-ico svg{width:20px;height:20px;stroke:currentColor}
+.etrip-ico.done{background:var(--green-soft);color:#0e8a5f}
+.etrip-name{font-size:14px;font-weight:800}
+.etrip-meta{font-size:12px;color:var(--ink-3)}
+.etrip-pay{font-size:14px;font-weight:800;color:#0e8a5f}
+.etrip-chev{font-size:20px;color:var(--ink-3)}
+.etrip-bd{padding:8px 0 2px 50px}
+.etrip-bd .kv{padding:3px 0}
+.earn-summary{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:16px;color:var(--ink)}
+.earn-summary > div{flex:1}
+.es-lbl{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-2)}
+.es-val{font-size:30px;font-weight:800}
+.es-sub{font-size:13px;color:var(--ink-2)}
+.es-chev{font-size:26px;color:var(--ink-3)}
+
+/* r96: 80px keeps Earnings' last row clear of the fixed tab bar at max
+   scroll (same geometry as the old r86/r92 SOS clearance; the SOS itself
+   is gone, the tab bar still occupies the bottom ~68px). */
+.earnview{padding-bottom:80px}
+/* r96: Trips view deleted — past trips live in Earnings → Trip History. */
+.tac-t{font-size:15px;font-weight:800}
+.tac-s{font-size:13px;color:var(--ink-2);margin:6px 0 4px}
+.tac-meta{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.completed-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.completed-card h2{margin-bottom:6px}
+
+/* ---------- reduced motion ---------- */
+
+/* ============================================================
+   R96 — Uber Eats rider exact match (colours + UI)
+   r107: Earnings + Menu/Profile are LIGHT now (paper/ink/lime per the
+   preview) — the black pages were the old theme. Home / Offer /
+   Pickup stay LIGHT. Blue appears only as Safety Blue #7BC41E (GO,
+   info, Safety shield) and the Earnings chart. The route is NEVER blue:
+   black on the light map, white on the dark nav map (r97, user direction).
+   Everything else is black, white, green, or grey.
+   ============================================================ */
+
+/* r107: the dark tab bar is gone — Earnings/Menu are light now, so the
+   tab bar stays light everywhere. (darktabs is never added anymore; the
+   route() reset that removes it stays as a guard.) */
+
+/* ---------- navigation: dark map + dark slate cards ---------- */
+/* r98: nav is LIGHT per the preview (screens 6/8: light schematic map,
+   ink turn card, lime arrow tile) — the Uber-era dark slate is gone. */
+.rmaps.navdark .rmaps-turn{background:var(--ink);color:#fff}
+.rmaps.navdark .rmaps-turn-icon{color:var(--lime)}
+.rmaps.navdark .rmaps-turn-dist{color:#fff}
+.rmaps.navdark .rmaps-turn-instr{color:rgba(255,255,255,.7)}
+.rmaps.navdark .rmaps-turn-then{color:rgba(255,255,255,.7)}
+.rmaps.navdark .rmaps-eta-t{color:#fff}
+.rmaps.navdark .rmaps-eta-s{color:rgba(255,255,255,.7)}
+.rmaps.navdark .rmaps-ebtn.primary{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+/* r98: the NAVIGATION map is LIGHT per the preview (screens 6/8) — the
+   r96/r97 tile-filter darkening never worked on screen and is removed.
+   Only the turn card goes ink (above); the route is ink under a white
+   casing. The container background stays the light placeholder. */
+.rmaps.navdark #maps-map{background:#e5e3df} /* r98: nav map stays LIGHT (preview) — no tile filter, it never worked on screen */
+/* r98: the .gm-style class is added by the API after load — if a tile canvas
+   renders before the class lands (or the API changes the wrapper), the
+   filter must still hit it. Same filter, class-free selector. */
+/* r98: tile-filter darkening REMOVED (both selectors) — the preview's nav map is light. */
+/* r97: tap affordance on the turn card (opens the full step list). */
+.rmaps-turn-all{font-size:11px;font-weight:600;color:var(--ink-soft);margin-top:2px} /* r98: readable on the light ink turn card */
+.rmaps.navdark .rmaps-turn-all{color:rgba(255,255,255,.7)} /* r98: the dark-map value, only when the map is dark */
+.nav-share-eta{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(255,255,255,.16);
+  color:#0B1F14;font-size:15px;font-weight:700;padding:12px 2px 2px;cursor:pointer;font-family:inherit}
+.nav-share-eta:active{opacity:.7}
+
+/* ---------- r107 (fix 2): the panel stretches to the tab bar ----------
+   The 100dvh-140px min-height fell ~35px short of the tab bar on Menu,
+   whose content is shorter than the viewport (Earnings' taller content
+   masked it). On these two tabs the page is a flex column with no bottom
+   padding — the panel itself carries the 96px tab-bar clearance — and
+   the panel flexes to fill the page, so its bottom edge sits behind the
+   opaque tab bar on every device. min-height stays as the floor. */
+.page.page-fill{display:flex;flex-direction:column;padding-bottom:0}
+.page.page-fill>.earnview,.page.page-fill>.profview{flex:1;max-width:none} /* r108: .page > *{max-width:100%} clamps the panel to the 350px content box — the -20px right margin shifts it left but the width never reaches 390, leaving a 40px dead band on the right at phone width (his "not full page", twice) */
+
+/* ---------- Earnings: light screen (r107) ----------
+   The black Earnings was the old theme; the preview is paper/ink/lime.
+   The component base rules are already light (white cards, ink text),
+   so this block is only the full-bleed geometry. */
+.earnview{background:var(--canvas);color:var(--ink);margin:-16px calc(var(--page-pad-x) * -1) 0;padding:20px var(--page-pad-x) 96px;min-height:calc(100dvh - 140px)}
+.wallet-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;color:var(--ink)} /* r107: light (was the dark wallet card) */
+.wallet-card .wc-lbl{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-soft)}
+.wallet-card .wc-val{font-size:30px;font-weight:800;margin-top:2px}
+.wallet-card .wc-sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.wallet-card .wc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0} /* r98: the JS emits .wc-row/.wc-note, not .wc-val/.wc-sub */
+.wallet-card .wc-row b{font-size:16px;font-weight:800}
+.wallet-card .wc-note{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.hist-tabs{display:flex;gap:8px;margin:0 0 12px}
+.hist-tab{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  font-size:14px;font-weight:700;cursor:pointer;font-family:inherit} /* r107: light (was the dark toggle) */
+.hist-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- Profile (Menu): light screen (r107) ----------
+   The black Menu was the old theme; the preview is paper/ink/lime. The
+   component base rules are already light, so this block is only the
+   full-bleed geometry — same as Earnings (the old margin:0 left paper
+   gutters at the sides). */
+.profview{background:var(--canvas);color:var(--ink);margin:-16px calc(var(--page-pad-x) * -1) 0;padding:20px var(--page-pad-x) 96px;min-height:calc(100dvh - 140px)}
+.psf-row{display:flex;gap:10px;margin:0 0 14px}
+.psf-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--ink);
+  font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:12px 6px} /* r107: light (was the dark tile) */
+.psf-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.75}
+.psf-btn.safety svg{stroke:#7BC41E}
+.safety-shield{display:flex;justify-content:center;margin:6px 0 12px}
+.safety-shield svg{width:56px;height:56px;stroke:#7BC41E;stroke-width:1.5}
+
+/* ============================================================
+   R97 — dark nav tiles (filter), pin labels, peak chips, step list
+   ============================================================ */
+
+/* ---------- map pin labels (Google Maps style) ---------- */
+.map-label{position:absolute;background:#fff;color:#111;font-size:12px;font-weight:700;line-height:1.25;
+  padding:5px 8px;border-radius:8px;border:1px solid rgba(0,0,0,.12);box-shadow:0 2px 8px rgba(0,0,0,.25);
+  white-space:normal;max-width:150px;text-align:center;pointer-events:none;transform:translate(-50%,-100%);z-index:5}
+.map-label-pickup{border-left:3px solid #7BC41E}
+.map-label-drop{border-left:3px solid #E4572E}
+.map-label-rider{border-left:3px solid #0B1F14;background:#0B1F14;color:#fff}
+
+/* ---------- Earnings: live-trip tag ---------- */
+.live-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--green-soft);color:var(--ink); /* r98: was off-palette green */
+  font-size:11px;font-weight:800;white-space:nowrap}
+
+/* ---------- navigation: full step list sheet ---------- */
+#nav-steps-sheet{position:fixed;inset:0;z-index:1200}
+.nss-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.nss-card{position:absolute;left:0;right:0;bottom:0;max-height:72vh;background:#fff;border-radius:20px 20px 0 0;
+  display:flex;flex-direction:column;box-shadow:0 -8px 32px rgba(0,0,0,.25)}
+.nss-head{display:flex;align-items:center;gap:8px;padding:16px 16px 10px;border-bottom:1px solid #eee}
+.nss-head b{font-size:16px}
+.nss-head span{color:#666;font-size:13px}
+.nss-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid #e5e5ea;background:#f5f5f7;
+  font-size:15px;cursor:pointer}
+.nss-list{overflow-y:auto;padding:6px 0 20px}
+.nss-row{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;border-bottom:1px solid #f2f2f5}
+.nss-row.done{opacity:.55}
+.nss-row.cur{background:rgba(185,243,76,.35)} /* r98: lime-soft, not pale blue */
+.nss-n{flex:none;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nss-row.cur .nss-n{background:#7BC41E}
+.nss-i{font-size:14px;font-weight:600;line-height:1.35}
+.nss-d{font-size:12px;color:#666;margin-top:2px}
+.nss-cur{flex:none;font-size:11px;font-weight:800;color:#7BC41E;margin-top:4px}
+
+/* ---------- r98: Accept zoom caption + replay ---------- */
+.accept-zoom-cap{position:absolute;top:12px;left:50%;transform:translateX(-50%) translateY(-8px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:6;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.accept-zoom-cap.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.accept-zoom-cap::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:7px;vertical-align:1px}
+.accept-zoom-replay{position:absolute;top:100px;left:12px; /* r98: was top:52px — over the trip-mode location chip at top:56px */z-index:6;display:none;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(11,31,20,.12)}
+.accept-zoom-replay.show{display:block}
+/* r98: during the Accept zoom the caption owns the top row — the side
+   chips hide (the preview's Accept screen has no side chips). */
+#b-mapwrap.zooming #chip-live,#b-mapwrap.zooming #chip-slots,#b-mapwrap.zooming #home-earn-pill{display:none}
+.sheet-up{animation:sheetUp .55s cubic-bezier(.2,1.15,.3,1)}
+
+/* ---------- r98: preview trip sheet / nav UI (screens 6-9) ---------- */
+.stop-eyebrow{color:var(--lime-deep);letter-spacing:.09em}
+.stop-title{font-family:var(--font-display)}
+.earn-chip{background:var(--lime);color:var(--ink)}
+.btn.dark.trip-primary{background:var(--lime);color:var(--ink);box-shadow:0 14px 28px rgba(123,196,30,.35)}
+.btn.trip-confirm{background:var(--lime);color:var(--ink);box-shadow:0 14px 28px rgba(123,196,30,.35)}
+.callbtn{background:var(--lime);color:var(--ink);border-color:transparent}
+/* r100: same min-width:0 fix as .otp6 — the 4-box trip-sheet row. */
+.otp-boxes{display:flex;gap:10px}
+.otp-boxes .otp-box{flex:1;min-width:0;height:64px;border-radius:17px;background:#fff;border:1.5px solid var(--line);font-family:var(--font-display);font-weight:800;font-size:27px;text-align:center;color:var(--ink);padding:0}
+.otp-boxes .otp-box.filled{border-color:var(--ink);transform:translateY(-2px)}
+.otp-boxes .otp-box.next{border-color:var(--lime-deep);box-shadow:0 0 0 4px rgba(185,243,76,.35)}
+.otp-boxes .otp-box:focus{outline:none;border-color:var(--lime-deep);box-shadow:0 0 0 4px rgba(185,243,76,.35)} /* r98: lime focus ring, not the banned blue */
+.pv-arrived{background:rgba(185,243,76,.25);color:var(--ink);border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:700;margin:0 0 12px}
+.pv-arrived b{font-weight:800}
+
+/* ---------- r98: preview trip complete (screen 10) + sheetUp fix ---------- */
+@keyframes sheetUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#celebrate{position:fixed;inset:0;z-index:1300;background:radial-gradient(120% 90% at 50% 0%,#173A24 0%,#0B1F14 55%,#06130B 100%);color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden} /* r98: above the steps sheet (1200) */
+#celebrate .cel-card{background:transparent;box-shadow:none;text-align:center;padding:24px;max-width:420px;width:100%}
+#celebrate .cel-tick{width:62px;height:62px;border-radius:50%;background:var(--lime);color:var(--ink);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;animation:celPop .5s cubic-bezier(.2,1.4,.3,1) both}
+#celebrate .cel-eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lime);margin-bottom:8px}
+#celebrate .cel-amt{font-family:var(--font-display);font-weight:800;font-size:64px;line-height:1;color:#fff;margin:4px 0 8px}
+#celebrate .cel-amt .cel-rs{font-size:30px;color:var(--lime);vertical-align:super}
+#celebrate .cel-s{color:rgba(255,255,255,.72);font-size:14px;font-weight:600}
+#celebrate .cel-bd{background:rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;margin:18px 0 12px;text-align:left}
+#celebrate .cel-bd .cel-row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85);padding:4px 0}
+#celebrate .cel-bd .cel-row.total{border-top:1px solid rgba(255,255,255,.15);margin-top:8px;padding-top:10px;font-weight:800;color:#fff;font-size:15px}
+#celebrate .cel-today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+#celebrate .cel-today .pv-tile{background:rgba(255,255,255,.08)}
+#celebrate .cel-today .pv-tile b{color:#fff}
+#celebrate .cel-today .pv-tile span{color:rgba(255,255,255,.65)}
+#celebrate .cel-btn{background:var(--lime);color:var(--ink);box-shadow:0 14px 28px rgba(123,196,30,.35);width:100%;max-width:none} /* r98: the old .cel-btn 250px cap no longer applies */
+
+/* ---------- r98: preview motion (exact) ---------- */
+.btn:active{transform:scale(.965)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.06s!important;transition-duration:.06s!important}}
+
+/* ============================================================
+   r103 — FULL-SCREEN maps (user 2026-11-29: "Why the map is only
+   half screen. Map should be full screen." + Apple Maps driving
+   reference: street-level follow, turn card on top, bottom bar with
+   arrival/minutes/distance + Share ETA, round buttons on the right).
+   Layout and zoom match the screenshot; colours stay ours (ink route,
+   light map, never blue, no orange except the logo).
+   ============================================================ */
+
+/* --- Maps tab: the map fills the whole container; the turn card and
+   the trip bar are overlays on it, never a half-screen split. --- */
+.rmaps{position:relative}
+.rmaps-mapwrap{position:absolute;inset:0}
+.rmaps #nav-turn-card{position:absolute;top:12px;left:12px;right:12px;z-index:6;border-radius:18px;box-shadow:0 10px 30px rgba(11,31,20,.18)}
+.rmaps #rmaps-order{position:absolute;left:12px;right:12px;bottom:12px;z-index:7;border-radius:18px;box-shadow:0 10px 30px rgba(11,31,20,.18);cursor:pointer}
+.rmaps.tripbar-expanded #rmaps-order{max-height:62%;overflow-y:auto;cursor:default}
+.rmaps-ord-main{display:flex;gap:10px;align-items:flex-start}
+.rmaps-ord-main .rmaps-ord-row{flex:1;min-width:0}
+.rmaps-share{flex:none;width:auto;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.rmaps-ord-actions{display:none}
+.rmaps.tripbar-expanded .rmaps-ord-actions{display:block}
+.rmaps-ord-more{display:block;text-align:center;font-size:12px;font-weight:700;color:var(--ink-soft);padding-top:6px}
+.rmaps.tripbar-expanded .rmaps-ord-more{display:none}
+/* Floating chrome moves clear of the overlays: stops + status below the
+   turn card, loc-line above the bottom bar. */
+.rmaps.nav-turn-on .rmaps-stops{top:108px}
+.rmaps.nav-turn-on .maps-status{top:116px}
+.rmaps.has-tripbar .maps-locline{bottom:144px}
+/* Right-side round buttons: a vertical stack centred on the map's right
+   edge (Apple Maps layout). While a trip is up the set-location button
+   hides here — it stays reachable from the Home location chip mid-trip —
+   and while navigating the recenter button hides too (the follow owns the
+   viewport), so the stack always fits between the stop pills and the bar.
+   Expanded, the stack becomes a horizontal row parked 230px up — above
+   the expanded sheet's real height at every viewport. */
+.rmaps-edge{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}
+.rmaps.has-tripbar .rmaps-edge #maps-setloc{display:none}
+.rmaps.nav-turn-on .rmaps-edge{top:62%}
+.rmaps.nav-turn-on .rmaps-edge #maps-recenter{display:none}
+.rmaps.tripbar-expanded .rmaps-edge{top:auto;bottom:230px;transform:none;flex-direction:row}
+
+/* --- Home: full-screen map; the sheet is a bottom overlay, not a
+   half-screen card. The offer card inside it is untouched. --- */
+.page.flush .rh.r77{position:relative}
+.r77 .rh-mapwrap{position:absolute;inset:0;height:auto}
+.r77 .sheet{position:absolute;left:10px;right:10px;bottom:12px;z-index:8;border-radius:26px;margin-top:0;max-height:calc(100% - 24px);overflow-y:auto}
+.r77 .rh-live{top:56px;bottom:auto;left:12px}
+.r77 .mapchip.recenter{top:116px;bottom:auto;right:12px}
+body.tripmode .mapchip.recenter{top:192px}
+
+/* Option 3 Map-First theme: teal tokens, route always visible, floating cards */
+:root{
+  --canvas:#eef6f5; --paper:#ffffff; --paper-2:#d9efee;
+  --ink:#0d2b2e; --ink-2:#0d2b2e; --ink-3:#5b7a7d; --muted:#5b7a7d;
+  --line:#d7e8e6; --line-2:#a9c8c5;
+  --orange-deep:#0e7c86; --orange-soft:#d9efee; --orange-tint:#d9efee;
+  --gold-deep:#0a5a62; --gold-soft:#d9efee;
+  --ue-green:#149a5c; --lime:#149a5c; --lime-deep:#0e7c86;
+  --green:#149a5c; --green-ink:#0a5a62; --green-soft:#d9efee;
+  --danger:#d63a2f; --red:#d63a2f; --red-soft:#fdeceb;
+  --r:18px; --tap:58px;
+}
+body{background:#eef6f5;color:#0d2b2e}
+.btn{border-radius:14px;min-height:58px;font-weight:800}
+.card{border-radius:18px;border-color:#d7e8e6}
+#home-mini-map{height:250px;border-radius:18px;background:#dcefe9}
+.tab.active{background:#d9efee;color:#0a5a62}

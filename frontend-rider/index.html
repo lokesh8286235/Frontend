@@ -3,13 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<title>Mana Nellore Rider</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0B1F14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Floop Captain">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="favicon.ico">
+<title>Floop Captain</title>
+<link rel="icon" href="favicon.ico?v=20261024r110">
+<link rel="stylesheet" href="styles.css?v=20261024r110">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
+<div id="app-splash">
+  <div class="splash-mark"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><div class="splash-tile">F</div></div>
+  <div class="splash-name">floop<span class="dot">.</span></div>
+  <div class="splash-sub">R I D E R</div>
+  <div class="splash-tag">The rider app, reimagined &mdash; built for Nellore's fastest hands.</div>
+  <svg class="splash-route" width="230" height="44" viewBox="0 0 230 44" fill="none"><path d="M6 38 C 60 8, 120 44, 170 14 S 220 22, 224 10" stroke="#B9F34C" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/></svg>
+  <div class="splash-tap">TAP TO BEGIN</div>
+</div>
+<style>
+#app-splash{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#173A24 0%,#0B1F14 55%,#06130B 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.splash-mark{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center}
+.splash-mark .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(185,243,76,.5);animation:ringOut 2.2s ease-out infinite}
+.splash-mark .r2{animation-delay:.7s}.splash-mark .r3{animation-delay:1.4s}
+@keyframes ringOut{from{transform:scale(.65);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.splash-tile{width:88px;height:88px;border-radius:26px;background:#B9F34C;color:#0B1F14;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:46px;font-weight:800;box-shadow:0 22px 44px rgba(185,243,76,.35);animation:logoIn .8s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes logoIn{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.splash-name{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:47px;font-weight:800;letter-spacing:-.02em;margin-top:18px;animation:fadeUp .7s .25s both}
+.splash-name .dot{color:#B9F34C}
+.splash-sub{font-size:11px;font-weight:800;letter-spacing:.42em;color:#B9F34C;margin-top:6px;animation:fadeUp .7s .45s both}
+.splash-tag{font-size:15px;font-weight:600;color:rgba(255,255,255,.72);margin-top:14px;text-align:center;padding:0 32px;animation:fadeUp .7s .6s both}
+.splash-route{margin-top:22px;animation:fadeUp .7s .8s both}
+.splash-tap{position:absolute;bottom:34px;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.5);animation:blink 1.8s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+#app-splash.hide{opacity:0;visibility:hidden;transition:opacity .5s ease}
+</style>
+<script>
+(function(){var s=document.getElementById('app-splash');if(!s)return;
+var gone=false;function go(){if(gone)return;gone=true;s.classList.add('hide');setTimeout(function(){if(s)s.remove();},550);}
+setTimeout(go,3400);s.addEventListener('click',go);})();
+</script>
+
+<div id="app"></div>
 <div id="toast-root" aria-live="assertive"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261024r110"></script>
 </body>
 </html>
